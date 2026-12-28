@@ -1,6 +1,6 @@
 # Signal Desk
 
-An account-signal desk for a product you describe, not a product this repo was built around.
+An account-signal desk for a product you describe.
 
 You tell it what you sell and who buys it. It builds a target list, fetches public signals for each company, scores
 every account against your own definition of a good account, writes the opening line and a three-touch sequence, and
@@ -27,12 +27,12 @@ Three profiles ship with the repo, all labelled as examples in the app:
 
 | Profile | What it is | File |
 | --- | --- | --- |
-| SpikedAI — live in-call copilot | an assistant that sits in live sales calls | `data/profiles/spikedai.json` |
-| Compliance automation — SOC 2 evidence | a tool that keeps audit evidence current | `data/profiles/compliance.json` |
-| API monitoring — platform teams | request-level monitoring for a platform team | `data/profiles/platform-monitoring.json` |
+| Enterprise AI assistants — copilots for knowledge work | an assistant that answers from a company's own documents | `data/profiles/ai-assistants.json` |
+| Developer tooling — review before merge | a reviewer that reads the diff before it merges | `data/profiles/developer-tooling.json` |
+| Cloud infrastructure — cost per request | request-level cost and capacity for a cloud estate | `data/profiles/cloud-infrastructure.json` |
 
-The SpikedAI one is the profile this project was originally built against. It is kept as a worked example of a
-profile, not as the point of the tool: the code has no idea SpikedAI exists.
+All three are examples, and the app labels them that way. They exist to show the shape of a profile: the code has no
+idea any of them exists, and none of them is the point of the tool.
 
 **Write your own** in the app: *Write your own* asks for a name, one sentence on what you sell, who buys it, the
 products your buyers already run, the roles that mean they are buying now, and the company sizes to target. It is
@@ -45,41 +45,41 @@ saved in the browser (localStorage), not on a server, and it is sent to the API 
 
 ```jsonc
 {
-  "id": "spikedai",
-  "name": "SpikedAI — live in-call copilot",
+  "id": "ai-assistants",
+  "name": "Enterprise AI assistants — copilots for knowledge work",
   "kind": "example",                  // "example" for shipped profiles; typed-in ones are "custom"
   "tagline": "shown under the title",
   "product": {
-    "name": "SpikedAI",
+    "name": "Enterprise AI assistant",
     "what": "One sentence on what you do. Used in openers and in the model prompt.",
     "contrast": "What the alternative does not cover. Used as the opener when an incumbent is named.",
     "offer": "What you can send in a follow-up."
   },
   "buyer": {
     "summary": "who buys it, in words",
-    "titles": ["chief revenue officer", "head of sales"]   // display only; matching uses signals.roles
+    "titles": ["chief information officer", "head of ai"]   // display only; matching uses signals.roles
   },
   "segments": [
     { "id": "enterprise", "name": "Enterprise", "blurb": "…", "sizes": ["enterprise"] }
   ],
   "signals": {
     "products": [
-      { "name": "Gong", "kind": "incumbent", "caseSensitive": true },
-      { "name": "Otter.ai", "kind": "incumbent", "aliases": ["Otter.ai", "Otter"] },
-      { "name": "Salesforce", "kind": "system" }
+      { "name": "Microsoft Copilot", "kind": "incumbent", "caseSensitive": true },
+      { "name": "Slack", "kind": "complement" },
+      { "name": "ServiceNow", "kind": "system" }
     ],
     "roles": {
-      "demand": ["account executive", "sales development"],     // titles that mean they are buying now
-      "leadership": ["chief revenue officer", "head of sales"],  // titles that own the budget
+      "demand": ["ai engineer", "knowledge management"],        // titles that mean they are buying now
+      "leadership": ["chief information officer", "head of ai"], // titles that own the budget
       "exclude": ["intern", "coordinator"]                       // titles that look senior but do not own it
     },
     "news": {
       "query": "funding OR raises OR appoints OR hires",
-      "leadershipTitles": ["chief revenue officer", "chief executive"]
+      "leadershipTitles": ["chief information officer", "chief executive"]
     }
   },
   "signalCopy": {
-    "incumbent": { "label": "…", "why": "…", "gap": "No conversation tool named" },
+    "incumbent": { "label": "…", "why": "…", "gap": "No assistant tool named" },
     "complement": { "label": "…", "why": "…" },
     "system": { "label": "…", "why": "…", "caveat": "mention, not proof" }
   },
@@ -88,8 +88,8 @@ saved in the browser (localStorage), not on a server, and it is sent to the API 
                  "funding_news": 18, "demand_velocity": 15, "leadership_news": 12 }
   },
   "messaging": {
-    "noun": "revenue teams",
-    "demandLabel": "go-to-market roles",
+    "noun": "IT and AI teams",
+    "demandLabel": "AI and IT roles",
     "leadership": "opener used when a leadership role is open. {what} is replaced with product.what",
     "funding": "opener used when a funding headline matches",
     "leadershipNews": "opener used when a leadership change matches",
@@ -189,9 +189,9 @@ Useful endpoints:
 
 ```bash
 curl -s localhost:3000/api/profiles | head -c 400          # the saved profiles, and the catalogue sizes
-curl -s 'localhost:3000/api/accounts?profile=compliance&segment=mid-market'
+curl -s 'localhost:3000/api/accounts?profile=developer-tooling&segment=mid-market'
 curl -s -X POST localhost:3000/api/accounts -H 'content-type: application/json' \
-  -d '{"profileId":"platform-monitoring","companies":["stripe","linear"]}'
+  -d '{"profileId":"cloud-infrastructure","companies":["stripe","linear"]}'
 ```
 
 ## Deploy
