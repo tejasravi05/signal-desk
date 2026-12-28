@@ -57,6 +57,7 @@ button:disabled { opacity: .5; cursor: progress; }
 .thesis p { margin: 0; color: #b9c4d3; font-size: 14.5px; max-width: 900px; }
 
 .controls { padding: 14px 22px 10px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; }
+.controls .left { display: flex; flex-direction: column; gap: 10px; }
 .segments { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg { background: var(--panel); border: 1px solid var(--line); color: var(--muted); padding: 8px 13px; border-radius: 8px; font-size: 13px; }
 .seg:hover { color: var(--text); border-color: #34404f; }
@@ -167,3 +168,32 @@ tr.detail td { background: #0f1318; border-bottom: 1px solid #1b2028; padding: 1
   td { display: block; }
   tbody tr.row { display: block; padding: 10px 0; }
 }
+
+/* ---------- profiles ---------- */
+
+.profile-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.field select {
+  background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 7px;
+  padding: 7px 10px; font-size: 12.5px; min-width: 250px; font-family: inherit;
+}
+.field select:focus { outline: none; border-color: var(--accent-dim); }
+.profile-note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; max-width: 900px; }
+.profile-note strong { color: #dbe4ef; font-weight: 600; }
+.badge { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); border: 1px solid #33401f; background: #1a2113; border-radius: 4px; padding: 1px 5px; margin-right: 6px; }
+.badge.mine { color: var(--blue); border-color: #24344f; background: #131a24; }
+.mini.danger { color: #e58680; border-color: #3a2224; }
+.mini.danger:hover { color: #ff9a92; border-color: #55302f; }
+
+.modal-inner.wide { width: min(720px, 94vw); max-height: 88vh; overflow-y: auto; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.form .field.full { grid-column: 1 / -1; }
+.form .field input[type="text"] {
+  width: 100%; background: #0e1218; border: 1px solid var(--line); color: var(--text);
+  border-radius: 7px; padding: 8px 10px; font-family: inherit; font-size: 12.5px;
+}
+.form .field input[type="text"]:focus { outline: none; border-color: var(--accent-dim); }
+.checks { display: flex; gap: 14px; flex-wrap: wrap; padding: 2px 0; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text); font-family: inherit; text-transform: none; letter-spacing: 0; }
+.check input { accent-color: var(--accent); }
+.check em { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+.form-error { margin: 10px 0 0; color: var(--red); font-size: 12.5px; }

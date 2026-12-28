@@ -1,8 +1,8 @@
 {
   "name": "signal-desk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Account signal desk for SpikedAI: finds and ranks accounts worth approaching, with the receipt for every score.",
+  "description": "Signal Desk: describe what you sell and who buys it, and get a ranked account list with the source for every score, a visible reason, and an opening line per account.",
   "engines": {
     "node": ">=18"
   },

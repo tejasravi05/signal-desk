@@ -1,6 +1,14 @@
 'use strict';
 
+const STORAGE_KEY = 'signal-desk-profiles';
+
 const state = {
+  profiles: [],
+  customProfiles: [],
+  sizes: [],
+  catalogSize: 0,
+  profileId: null,
+  profile: null,
   segments: [],
   activeSegment: null,
   payload: null,
@@ -34,14 +42,104 @@ function scoreClass(score) {
   return 's-low';
 }
 
-/* ---------- segments ---------- */
-
-async function loadSegments() {
-  const res = await fetch('/api/segments');
-  const data = await res.json();
-  state.segments = data.segments || [];
-  renderSegments();
+function splitList(value) {
+  return String(value || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
+
+/* ---------- profiles ---------- */
+
+function loadCustomProfiles() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomProfiles(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    /* storage full or blocked: the profile still works for this session */
+  }
+}
+
+function allProfiles() {
+  return [...state.profiles, ...state.customProfiles];
+}
+
+function profileById(id) {
+  return allProfiles().find((p) => p.id === id) || null;
+}
+
+function renderProfileBar() {
+  const select = el('profileSelect');
+  const examples = state.profiles;
+  const mine = state.customProfiles;
+  const option = (p) => `<option value="${esc(p.id)}"${p.id === state.profileId ? ' selected' : ''}>${esc(p.name)}${p.kind === 'example' ? ' (example)' : ''}</option>`;
+
+  select.innerHTML = [
+    examples.length ? `<optgroup label="Saved profiles">${examples.map(option).join('')}</optgroup>` : '',
+    mine.length ? `<optgroup label="Yours">${mine.map(option).join('')}</optgroup>` : '',
+  ].join('');
+
+  el('deleteProfileBtn').hidden = !(state.profile && state.profile.kind !== 'example');
+}
+
+function renderProfileNote() {
+  const p = state.profile;
+  const note = el('profileNote');
+  if (!p) {
+    note.textContent = 'No profile loaded.';
+    return;
+  }
+  const badge = p.kind === 'example' ? '<span class="badge">example profile</span>' : '<span class="badge mine">your profile</span>';
+  const what = (p.product && p.product.what) || '';
+  const buyer = (p.buyer && p.buyer.summary) || '';
+  const segments = p.segments || [];
+  const sizes = [...new Set(segments.flatMap((s) => s.sizes || []))];
+  const companies = sizes.reduce((sum, id) => {
+    const size = state.sizes.find((s) => s.id === id);
+    return sum + (size ? size.count : 0);
+  }, 0);
+  note.innerHTML = `${badge} <strong>${esc(p.name)}</strong> — ${esc(what)} Buyer: ${esc(buyer)}. ${segments.length} segment${segments.length === 1 ? '' : 's'} drawn from ${companies} of the ${state.catalogSize} companies in the catalogue.`;
+}
+
+function selectProfile(id, options) {
+  const profile = profileById(id);
+  if (!profile) return;
+  state.profileId = id;
+  state.profile = profile;
+  state.segments = profile.segments || [];
+  state.activeSegment = null;
+  state.payload = null;
+  renderProfileBar();
+  renderProfileNote();
+  renderSegments();
+  el('board').innerHTML = '';
+  const first = state.segments[0];
+  if (first && !(options && options.skipBuild)) build(first.id);
+  else if (!first) {
+    el('statusbar').innerHTML = '<span class="pill warn">This profile has no segment yet.</span>';
+  }
+}
+
+async function loadProfiles() {
+  const res = await fetch('/api/profiles');
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  state.profiles = data.profiles || [];
+  state.sizes = data.sizes || [];
+  state.catalogSize = data.catalogSize || 0;
+  state.customProfiles = loadCustomProfiles();
+  renderSizes();
+}
+
+/* ---------- segments ---------- */
 
 function renderSegments() {
   const wrap = el('segments');
@@ -60,6 +158,13 @@ function renderSegments() {
 
 /* ---------- build ---------- */
 
+function profileRequest() {
+  const p = state.profile;
+  if (!p) throw new Error('No profile selected.');
+  if (p.kind === 'example') return { url: '/api/accounts', query: `?profile=${encodeURIComponent(p.id)}`, body: null };
+  return { url: '/api/accounts', query: '', body: { profile: p } };
+}
+
 async function build(segmentId) {
   state.activeSegment = segmentId;
   state.expanded.clear();
@@ -71,7 +176,17 @@ async function build(segmentId) {
   renderSkeleton();
 
   try {
-    const res = await fetch(`/api/accounts?segment=${encodeURIComponent(segmentId)}`);
+    const req = profileRequest();
+    let res;
+    if (req.body) {
+      res = await fetch(req.url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...req.body, segment: segmentId }),
+      });
+    } else {
+      res = await fetch(`${req.url}${req.query}&segment=${encodeURIComponent(segmentId)}`);
+    }
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     state.payload = data;
@@ -88,7 +203,6 @@ async function build(segmentId) {
 }
 
 async function buildFromList(names) {
-  state.activeSegment = 'pasted';
   state.expanded.clear();
   state.loading = true;
   renderSegments();
@@ -96,10 +210,14 @@ async function buildFromList(names) {
   el('statusbar').innerHTML = `<span class="pill"><span class="spinner"></span>Resolving ${names.length} company name${names.length === 1 ? '' : 's'} against public job boards…</span>`;
   renderSkeleton();
   try {
+    const req = profileRequest();
+    const body = req.body
+      ? { ...req.body, companies: names }
+      : { profileId: state.profile.id, companies: names };
     const res = await fetch('/api/accounts', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ companies: names }),
+      body: JSON.stringify(body),
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
@@ -177,20 +295,21 @@ function render() {
         .slice(0, 4)
         .map((s) => `<span class="chip">+${s.points} ${esc(s.label)}</span>`)
         .join('');
-      const gap = (a.signals || []).find((s) => s.id === 'no_conv_tool_named');
-      const gapChip = gap ? `<span class="chip gap">no conversation tool named</span>` : '';
+      const gap = (a.signals || []).find((s) => s.id === 'no_incumbent_named');
+      const gapChip = gap ? `<span class="chip gap">${esc(gap.label.toLowerCase())}</span>` : '';
       const topReason = (a.signals || []).find((s) => s.points > 0);
       const statusNote =
         a.status !== 'ok'
           ? `<div class="meta" style="color:#f0b429">${esc((a.errors || [])[0] || 'not scored')}</div>`
           : '';
+      const demand = a.demandRoles != null ? a.demandRoles : a.gtmRoles;
 
       return `
       <tr class="row ${isOpen ? 'open' : ''}" data-slug="${esc(a.slug)}">
         <td class="rank">${i + 1}</td>
         <td class="acct">
           <div class="name">${esc(a.name)}</div>
-          <div class="meta">${esc(a.provider || '—')} · ${a.gtmRoles || 0} gtm / ${a.openRoles || 0} roles${a.boardUrl ? ` · <a href="${esc(a.boardUrl)}" target="_blank" rel="noopener">board</a>` : ''}</div>
+          <div class="meta">${esc(a.provider || '—')} · ${demand || 0} matching / ${a.openRoles || 0} roles${a.boardUrl ? ` · <a href="${esc(a.boardUrl)}" target="_blank" rel="noopener">board</a>` : ''}</div>
           ${statusNote}
         </td>
         <td class="score ${scoreClass(a.score || 0)}">
@@ -291,7 +410,7 @@ function detailRow(a) {
           ${signals || '<p class="reason">No signals could be read for this account.</p>'}
         </div>
         <div>
-          <h4>three touches</h4>
+          <h4>sequence</h4>
           ${touches || '<p class="reason">No sequence generated.</p>'}
           <h4 style="margin-top:16px">news the matcher returned</h4>
           ${news || '<p class="reason">Nothing matched for this company in the news feed.</p>'}
@@ -306,8 +425,9 @@ function detailRow(a) {
 
 function toCsv() {
   const accounts = visibleAccounts();
+  const profileName = state.profile ? state.profile.name : '';
   const header = [
-    'rank', 'account', 'segment', 'score', 'band', 'signals', 'top_reason',
+    'rank', 'profile', 'account', 'segment', 'score', 'band', 'signals', 'top_reason',
     'opening_line', 'touch_2_day3', 'touch_3_day8', 'board_url', 'sources',
   ];
   const rows = accounts.map((a, i) => {
@@ -315,7 +435,7 @@ function toCsv() {
     const top = (a.signals || []).find((s) => s.points > 0);
     const srcs = (a.signals || []).flatMap((s) => (s.sources || []).map((x) => x.url)).join(' ');
     return [
-      i + 1, a.name, a.segment, a.score, a.band, sigs, top ? top.reason : '',
+      i + 1, profileName, a.name, a.segment, a.score, a.band, sigs, top ? top.reason : '',
       a.opener || '',
       (a.touches && a.touches[1] ? a.touches[1].text : ''),
       (a.touches && a.touches[2] ? a.touches[2].text : ''),
@@ -331,21 +451,124 @@ function downloadCsv() {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
+  const profileId = state.profile?.id || 'profile';
   const seg = state.payload?.segment?.id || 'segment';
   a.href = url;
-  a.download = `signal-desk-${seg}-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `signal-desk-${profileId}-${seg}-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
 }
 
+/* ---------- write-your-own form ---------- */
+
+function renderSizes() {
+  const wrap = el('pSizes');
+  if (!wrap) return;
+  wrap.innerHTML = state.sizes
+    .map(
+      (s) => `<label class="check"><input type="checkbox" value="${esc(s.id)}" ${s.id === 'mid-market' ? 'checked' : ''} /> <span>${esc(s.name)} <em>${s.count}</em></span></label>`
+    )
+    .join('');
+}
+
+function openProfileModal() {
+  el('profileError').hidden = true;
+  el('profileModal').hidden = false;
+  el('pName').focus();
+}
+
+function closeProfileModal() {
+  el('profileModal').hidden = true;
+}
+
+function profileFromForm() {
+  const name = el('pName').value.trim();
+  const what = el('pWhat').value.trim();
+  const buyer = el('pBuyer').value.trim();
+  if (!what) throw new Error('One sentence on what you sell is the minimum: it is what the opening lines are written against.');
+  const sizes = [...el('pSizes').querySelectorAll('input:checked')].map((i) => i.value);
+  if (!sizes.length) throw new Error('Pick at least one company size to target.');
+
+  const products = [
+    ...splitList(el('pIncumbent').value).map((p) => ({ name: p, kind: 'incumbent' })),
+    ...splitList(el('pComplement').value).map((p) => ({ name: p, kind: 'complement' })),
+  ];
+  const buyerTitles = splitList(buyer);
+  const demand = splitList(el('pDemand').value);
+
+  const segments = sizes.map((id) => {
+    const size = state.sizes.find((s) => s.id === id) || { id, name: id, blurb: '' };
+    return { id, name: size.name, blurb: size.blurb, sizes: [id] };
+  });
+
+  return {
+    id: `custom-${Date.now().toString(36)}`,
+    name: name || 'My profile',
+    kind: 'custom',
+    product: {
+      name: name || 'My product',
+      what,
+      contrast: el('pContrast').value.trim(),
+      offer: el('pOffer').value.trim(),
+    },
+    buyer: { summary: buyer || what, titles: buyerTitles },
+    segments,
+    signals: {
+      products,
+      roles: {
+        demand: demand.length ? demand : buyerTitles,
+        leadership: buyerTitles,
+        exclude: [],
+      },
+      news: {},
+    },
+    messaging: {},
+  };
+}
+
+function createProfile() {
+  let profile;
+  try {
+    profile = profileFromForm();
+  } catch (err) {
+    const box = el('profileError');
+    box.textContent = err.message;
+    box.hidden = false;
+    return;
+  }
+  state.customProfiles = [...state.customProfiles, profile];
+  saveCustomProfiles(state.customProfiles);
+  closeProfileModal();
+  selectProfile(profile.id);
+}
+
+function deleteProfile() {
+  const p = state.profile;
+  if (!p || p.kind === 'example') return;
+  state.customProfiles = state.customProfiles.filter((x) => x.id !== p.id);
+  saveCustomProfiles(state.customProfiles);
+  const next = state.profiles[0] || state.customProfiles[0];
+  if (next) selectProfile(next.id);
+}
+
 /* ---------- wire up ---------- */
 
 el('buildBtn').addEventListener('click', () => {
   if (state.loading) return;
-  build(state.activeSegment || (state.segments[0] && state.segments[0].id) || 'enterprise');
+  build(state.activeSegment || (state.segments[0] && state.segments[0].id) || '');
 });
+
+el('profileSelect').addEventListener('change', (e) => {
+  if (state.loading) return;
+  selectProfile(e.target.value);
+});
+
+el('newProfileBtn').addEventListener('click', openProfileModal);
+el('profileCancel').addEventListener('click', closeProfileModal);
+el('profileRun').addEventListener('click', createProfile);
+el('deleteProfileBtn').addEventListener('click', deleteProfile);
 
 el('minScore').addEventListener('input', (e) => {
   state.minScore = Number(e.target.value) || 0;
@@ -373,9 +596,10 @@ el('pasteRun').addEventListener('click', () => {
 
 (async function init() {
   try {
-    await loadSegments();
-    if (state.segments.length) build(state.segments[0].id);
+    await loadProfiles();
+    if (!state.profiles.length) throw new Error('no saved profiles on the server');
+    selectProfile(state.profiles[0].id);
   } catch (err) {
-    el('statusbar').innerHTML = `<span class="pill warn">Could not load segments: ${esc(err.message)}</span>`;
+    el('statusbar').innerHTML = `<span class="pill warn">Could not load profiles: ${esc(err.message)}</span>`;
   }
 })();

@@ -11,7 +11,7 @@
   <div class="brand">
     <span class="dot"></span>
     <span class="wordmark">Signal Desk</span>
-    <span class="tag">internal tool</span>
+    <span class="tag">profile-driven</span>
   </div>
   <div class="topbar-right">
     <span class="built" id="stamp">not built yet</span>
@@ -22,13 +22,24 @@
 
 <section class="thesis">
   <p>
-    SpikedAI's colleague joins your conversations. Nobody's problem is joining conversations, it is getting into them.
-    Signal Desk finds and ranks the accounts worth approaching, and writes the opening line for each.
+    Tell it what you sell and who buys it. Signal Desk finds the companies worth approaching, scores each one against
+    your own definition of a good account, and writes the opening line. Every score points at a public source.
   </p>
+  <p class="profile-note" id="profileNote">Loading profiles…</p>
 </section>
 
 <section class="controls">
-  <div class="segments" id="segments" role="tablist"></div>
+  <div class="left">
+    <div class="profile-row">
+      <label class="field">
+        <span>profile</span>
+        <select id="profileSelect"></select>
+      </label>
+      <button class="ghost" id="newProfileBtn" type="button">Write your own</button>
+      <button class="mini danger" id="deleteProfileBtn" type="button" hidden>remove</button>
+    </div>
+    <div class="segments" id="segments" role="tablist"></div>
+  </div>
   <div class="filters">
     <label class="field">
       <span>min score</span>
@@ -43,7 +54,7 @@
 </section>
 
 <section class="statusbar" id="statusbar">
-  <span class="status-idle">Pick a segment and press Build list. Nothing is preloaded, because a stale account list is worse than no list.</span>
+  <span class="status-idle">Pick a profile and a segment. Nothing is preloaded, because a stale account list is worse than no list.</span>
 </section>
 
 <main id="board" class="board" aria-live="polite"></main>
@@ -61,17 +72,18 @@
   <div class="note">
     <h3>What is generated and what is not</h3>
     <p>
-      Scores are a fixed rubric in <code>lib/score.js</code>, with the weights written down. Opening lines and follow-ups
-      are templates filled from the extracted signals, <span id="modeNote">not written by a model</span>. Add
-      <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> to the environment and the same signals are handed to a
-      model instead, restricted to the facts on the card.
+      Scores are a fixed rubric, weighted by the profile, with the weights written down in <code>lib/score.js</code>.
+      Opening lines and follow-ups are templates filled from the extracted signals, <span id="modeNote">not written by a
+      model</span>. Add <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> to the environment and the same
+      signals are handed to a model instead, restricted to the facts on the card.
     </p>
   </div>
   <div class="note">
     <h3>What it does not do</h3>
     <p>
       It does not contact anyone, send email, or enrich from paid data. It reads public job boards and public news.
-      Segment tags are a hand-made judgement about which companies look like SpikedAI's three segments; the signals are not.
+      The company list is a hand-picked set with public job boards, not a market map, and the size band on each one is
+      a judgement call rather than a data point from a vendor.
     </p>
   </div>
 </footer>
@@ -84,6 +96,56 @@
     <div class="modal-actions">
       <button class="ghost" id="pasteCancel" type="button">Cancel</button>
       <button class="primary" id="pasteRun" type="button">Build from list</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="profileModal" hidden>
+  <div class="modal-inner wide">
+    <h2>Describe what you sell</h2>
+    <p>These answers become the profile: the target list, the signals it looks for, the weights and the opening lines. Saved in this browser only.</p>
+    <div class="form">
+      <label class="field full">
+        <span>profile name</span>
+        <input id="pName" type="text" placeholder="e.g. Warehouse-native analytics" />
+      </label>
+      <label class="field full">
+        <span>what you sell, in one sentence</span>
+        <input id="pWhat" type="text" placeholder="We do X for Y, so that Z." />
+      </label>
+      <label class="field full">
+        <span>who buys it (job titles, comma separated)</span>
+        <input id="pBuyer" type="text" placeholder="head of data, vp engineering, analytics lead" />
+      </label>
+      <label class="field full">
+        <span>products your buyers already run (comma separated, found in job ads)</span>
+        <input id="pIncumbent" type="text" placeholder="dbt, Snowflake, Looker" />
+      </label>
+      <label class="field full">
+        <span>tools in the neighbouring workflow (optional)</span>
+        <input id="pComplement" type="text" placeholder="Fivetran, Airbyte" />
+      </label>
+      <label class="field full">
+        <span>roles that mean they are buying now (comma separated)</span>
+        <input id="pDemand" type="text" placeholder="analytics engineer, data platform, bi developer" />
+      </label>
+      <label class="field full">
+        <span>what the alternative does not cover (optional)</span>
+        <input id="pContrast" type="text" placeholder="The warehouse tells you what happened. Nobody checks whether the number is right before it ships." />
+      </label>
+      <label class="field full">
+        <span>what you can send in a follow-up (optional)</span>
+        <input id="pOffer" type="text" placeholder="a one-page checklist of the five checks that catch a broken metric" />
+      </label>
+      <div class="field full">
+        <span>company sizes to target</span>
+        <div class="checks" id="pSizes"></div>
+      </div>
+    </div>
+    <p class="form-error" id="profileError" hidden></p>
+    <div class="modal-actions">
+      <button class="ghost" id="profileCancel" type="button">Cancel</button>
+      <button class="primary" id="profileRun" type="button">Build with this profile</button>
     </div>
   </div>
 </div>
