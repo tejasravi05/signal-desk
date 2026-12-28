@@ -1,0 +1,201 @@
+{
+  "id": "cloud-infrastructure",
+  "name": "Cloud infrastructure — cost per request",
+  "kind": "example",
+  "tagline": "Example profile · request-level cost and capacity for a cloud estate",
+  "product": {
+    "name": "Cloud cost attribution",
+    "what": "We price the request: what each service costs per thousand requests, and where capacity is being paid for and not used.",
+    "contrast": "The bill tells you the total at the end of the month. It does not tell you which service, which team or which endpoint spent it, which is the number you need before you can change anything.",
+    "offer": "a one-page map of where a Kubernetes estate leaks spend, with the four checks that find most of it"
+  },
+  "buyer": {
+    "summary": "infrastructure, platform and engineering leaders who own the cloud bill",
+    "titles": [
+      "head of infrastructure",
+      "head of platform",
+      "head of cloud",
+      "vp infrastructure",
+      "director of platform",
+      "director of cloud",
+      "vp engineering"
+    ]
+  },
+  "segments": [
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "blurb": "Hundreds of accounts, a committed spend number, and a finance team asking which team spent it.",
+      "sizes": [
+        "enterprise"
+      ]
+    },
+    {
+      "id": "mid-market",
+      "name": "Mid-market",
+      "blurb": "One cloud, a platform team, a bill that doubled last quarter and nobody sure why.",
+      "sizes": [
+        "mid-market"
+      ]
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "blurb": "Credits running out next month, no idea which service ate them.",
+      "sizes": [
+        "startup"
+      ]
+    }
+  ],
+  "signals": {
+    "products": [
+      {
+        "name": "CloudHealth",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Cloudability",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Vantage",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Kubecost",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "CloudZero",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Finout",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Datadog",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Grafana",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "PagerDuty",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Kubernetes",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "Terraform",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "AWS",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "Google Cloud",
+        "kind": "system",
+        "caseSensitive": true
+      }
+    ],
+    "roles": {
+      "demand": [
+        "site reliability",
+        "sre",
+        "platform engineer",
+        "infrastructure engineer",
+        "cloud engineer",
+        "devops",
+        "kubernetes",
+        "finops",
+        "capacity planning"
+      ],
+      "leadership": [
+        "head of infrastructure",
+        "head of platform",
+        "head of cloud",
+        "vp infrastructure",
+        "vp of infrastructure",
+        "director of platform",
+        "director of infrastructure",
+        "director of cloud",
+        "chief technology officer"
+      ],
+      "exclude": [
+        "intern",
+        "recruit",
+        "talent",
+        "coordinator",
+        "marketing",
+        "sales",
+        "support engineer"
+      ]
+    },
+    "news": {
+      "query": "funding OR raises OR appoints OR hires",
+      "leadershipTitles": [
+        "chief technology officer",
+        "head of infrastructure",
+        "head of platform",
+        "vp engineering",
+        "chief executive",
+        "general manager"
+      ]
+    }
+  },
+  "signalCopy": {
+    "incumbent": {
+      "label": "Cost tool named in job ads",
+      "why": "They already pay to understand spend, so the budget line and the owner exist. The gap is the cost of a single request, which is the unit a service team can act on.",
+      "gap": "No cost tool named"
+    },
+    "complement": {
+      "label": "Observability tool named in job ads",
+      "why": "They already measure the estate in real time, which means the request-level data exists and someone owns it."
+    },
+    "system": {
+      "label": "Platform tooling named in job ads",
+      "why": "The deploy path is already declarative, so a cost change can be traced to a change. Read the snippet before leaning on it: a mention can also be a former employer or a partner.",
+      "caveat": "mention, not proof of the stack"
+    }
+  },
+  "scoring": {
+    "weights": {
+      "incumbent": 22,
+      "complement": 10,
+      "system": 8,
+      "leadership_role": 20,
+      "funding_news": 18,
+      "demand_velocity": 15,
+      "leadership_news": 12
+    }
+  },
+  "messaging": {
+    "noun": "platform teams",
+    "demandLabel": "platform and infrastructure roles",
+    "leadership": "A new leader in that seat usually inherits a committed spend number they did not sign. {what}",
+    "funding": "You raised, and the next year of traffic lands on the same estate at a bigger bill. {what}",
+    "leadershipNews": "New infrastructure leadership usually means a fresh look at what the estate actually costs per request. {what}",
+    "fallback": "{demandPhrase} open on your board, and nothing in the descriptions I read names a cost tool already in place. {what}",
+    "touch2": "Following up on {hook}. I wrote {offer}. Want me to send it?",
+    "touch3": "Last note from me. If {account} is reviewing cloud spend this quarter, the question that decides it is whether the bill can be split per service and per request, not whether it is large. That is the part we do. Happy to show it in 15 minutes.",
+    "closer": "Happy to show it in 15 minutes."
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "developer-tooling",
+  "name": "Developer tooling — review before merge",
+  "kind": "example",
+  "tagline": "Example profile · a reviewer that reads the diff before it merges",
+  "product": {
+    "name": "Pull-request reviewer",
+    "what": "We read every pull request before it merges and hold it when the diff breaks a case the tests do not cover, with the line that does it and the reason written on the review.",
+    "contrast": "A linter checks style and a test suite checks what somebody remembered to test. Neither reads the diff for the input nobody wrote a test for.",
+    "offer": "a short write-up of the ten diff patterns that most often reach production, with the review comment that would have caught each one"
+  },
+  "buyer": {
+    "summary": "engineering leaders at large companies who own both how fast code ships and what reaches production",
+    "titles": [
+      "vp engineering",
+      "head of engineering",
+      "director of engineering",
+      "head of developer experience",
+      "head of platform",
+      "engineering manager"
+    ]
+  },
+  "segments": [
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "blurb": "Hundreds of engineers, dozens of services, a review queue that is somebody's whole afternoon.",
+      "sizes": [
+        "enterprise"
+      ]
+    },
+    {
+      "id": "mid-market",
+      "name": "Mid-market",
+      "blurb": "A platform team, deploys several times a day, reviews done by whoever is awake.",
+      "sizes": [
+        "mid-market"
+      ]
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "blurb": "Five engineers, no reviewer, main branch deployed on merge.",
+      "sizes": [
+        "startup"
+      ]
+    }
+  ],
+  "signals": {
+    "products": [
+      {
+        "name": "GitHub Copilot",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "SonarQube",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "CodeClimate",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Codacy",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Snyk",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Semgrep",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Sourcegraph",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "DeepSource",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Jira",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Linear",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "PagerDuty",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "GitHub",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "GitLab",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "Bitbucket",
+        "kind": "system",
+        "caseSensitive": true
+      }
+    ],
+    "roles": {
+      "demand": [
+        "software engineer",
+        "backend engineer",
+        "platform engineer",
+        "devops",
+        "developer experience",
+        "site reliability",
+        "staff engineer",
+        "engineering productivity"
+      ],
+      "leadership": [
+        "vp engineering",
+        "vp of engineering",
+        "head of engineering",
+        "director of engineering",
+        "head of developer experience",
+        "head of platform",
+        "chief technology officer",
+        "engineering manager"
+      ],
+      "exclude": [
+        "intern",
+        "recruit",
+        "talent",
+        "coordinator",
+        "marketing",
+        "sales",
+        "support engineer",
+        "design"
+      ]
+    },
+    "news": {
+      "query": "funding OR raises OR appoints OR hires",
+      "leadershipTitles": [
+        "chief technology officer",
+        "vp engineering",
+        "head of engineering",
+        "head of platform",
+        "chief executive",
+        "general manager"
+      ]
+    }
+  },
+  "signalCopy": {
+    "incumbent": {
+      "label": "Code review or scanning tool named in job ads",
+      "why": "They already pay something to look at code before it ships, so the budget and the owner exist. The gap is the defect class that a style rule and a test suite both miss.",
+      "gap": "No review tool named"
+    },
+    "complement": {
+      "label": "Issue tracker named in job ads",
+      "why": "Work already has a ticket and a reviewer, which means a blocked merge has somewhere to be recorded rather than argued about in chat."
+    },
+    "system": {
+      "label": "Source host named in job ads",
+      "why": "The diff already lives somewhere that can be read. Read the snippet before leaning on it: a mention can also be a former employer or a partner.",
+      "caveat": "mention, not proof of the host"
+    }
+  },
+  "scoring": {
+    "weights": {
+      "incumbent": 22,
+      "complement": 10,
+      "system": 8,
+      "leadership_role": 20,
+      "funding_news": 18,
+      "demand_velocity": 15,
+      "leadership_news": 12
+    }
+  },
+  "messaging": {
+    "noun": "engineering teams",
+    "demandLabel": "engineering roles",
+    "leadership": "A new leader in that seat usually inherits a review queue and a release cadence they did not set. {what}",
+    "funding": "You raised, and the next year of hiring lands more engineers on the same review queue. {what}",
+    "leadershipNews": "New engineering leadership usually means a fresh look at what gets checked before merge. {what}",
+    "fallback": "{demandPhrase} open on your board, and nothing in the descriptions I read names a reviewer already in the pipeline. {what}",
+    "touch2": "Following up on {hook}. I wrote {offer}. Want me to send it?",
+    "touch3": "Last note from me. If {account} is looking at review tooling this quarter, the question that decides it is whether a reviewer can name the input that breaks the change, not how many style rules it carries. That is the part we do. Happy to show it in 15 minutes.",
+    "closer": "Happy to show it in 15 minutes."
+  }
+}

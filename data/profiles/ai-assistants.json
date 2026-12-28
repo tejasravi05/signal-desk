@@ -1,0 +1,223 @@
+{
+  "id": "ai-assistants",
+  "name": "Enterprise AI assistants — copilots for knowledge work",
+  "kind": "example",
+  "tagline": "Example profile · an assistant that answers from the company's own documents",
+  "product": {
+    "name": "Enterprise AI assistant",
+    "what": "We put an assistant inside the tools a company already works in and have it answer from that company's own documents, with the passage it answered from on screen.",
+    "contrast": "A search box returns ten links and leaves the reading to the person. A chat window answers from the open web. Neither knows what this company decided last quarter, which is the part that decides whether an answer is usable.",
+    "offer": "a one-page map of what an assistant can answer from a document estate that already exists, and what it will never answer without a governance decision first"
+  },
+  "buyer": {
+    "summary": "IT, AI and operations leaders at large companies putting an assistant in front of knowledge workers",
+    "titles": [
+      "chief information officer",
+      "chief technology officer",
+      "head of ai",
+      "head of it",
+      "vp of it",
+      "director of it",
+      "head of enterprise applications",
+      "head of digital workplace"
+    ]
+  },
+  "segments": [
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "blurb": "Thousands of knowledge workers, a document estate spread over four systems, a security review before any pilot.",
+      "sizes": [
+        "enterprise"
+      ]
+    },
+    {
+      "id": "mid-market",
+      "name": "Mid-market",
+      "blurb": "A few hundred seats, one identity provider, an assistant bought rather than built.",
+      "sizes": [
+        "mid-market"
+      ]
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "blurb": "Everyone already has a chat window open all day, and the first paying customer asks where their data goes.",
+      "sizes": [
+        "startup"
+      ]
+    }
+  ],
+  "signals": {
+    "products": [
+      {
+        "name": "Microsoft Copilot",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Gemini",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "ChatGPT Enterprise",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Glean",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Moveworks",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Amazon Q",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Writer",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Sierra",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Slack",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Microsoft Teams",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Zoom",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Confluence",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Salesforce",
+        "kind": "system"
+      },
+      {
+        "name": "ServiceNow",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "Workday",
+        "kind": "system",
+        "caseSensitive": true
+      },
+      {
+        "name": "SharePoint",
+        "kind": "system",
+        "caseSensitive": true
+      }
+    ],
+    "roles": {
+      "demand": [
+        "ai engineer",
+        "machine learning engineer",
+        "applied ai",
+        "solutions architect",
+        "enterprise applications",
+        "it support",
+        "service desk",
+        "knowledge management",
+        "data platform",
+        "business systems",
+        "integration engineer"
+      ],
+      "leadership": [
+        "chief information officer",
+        "cio",
+        "chief technology officer",
+        "head of ai",
+        "head of artificial intelligence",
+        "head of it",
+        "vp of it",
+        "vp it",
+        "director of it",
+        "head of enterprise applications",
+        "head of digital workplace",
+        "head of data platform"
+      ],
+      "exclude": [
+        "executive assistant",
+        "administrative",
+        "intern",
+        "recruit",
+        "talent",
+        "coordinator",
+        "marketing",
+        "sales",
+        "office of the"
+      ]
+    },
+    "news": {
+      "query": "funding OR raises OR appoints OR hires",
+      "leadershipTitles": [
+        "chief information officer",
+        "chief technology officer",
+        "chief executive",
+        "head of ai",
+        "head of it",
+        "general manager"
+      ]
+    }
+  },
+  "signalCopy": {
+    "incumbent": {
+      "label": "Assistant or search tool named in job ads",
+      "why": "They already run something that answers questions from documents, so the budget line and the owner exist. What is still open is which documents it may answer from and who signs that off.",
+      "gap": "No assistant tool named"
+    },
+    "complement": {
+      "label": "Workplace tool named in job ads",
+      "why": "The assistant has somewhere to live, which means a rollout has an owner instead of a pilot nobody opens twice."
+    },
+    "system": {
+      "label": "System of record named in job ads",
+      "why": "Answers already have somewhere to land. Read the snippet before leaning on it: a mention can also be a former employer or a partner.",
+      "caveat": "mention, not proof of the system"
+    }
+  },
+  "scoring": {
+    "weights": {
+      "incumbent": 22,
+      "complement": 10,
+      "system": 8,
+      "leadership_role": 20,
+      "funding_news": 18,
+      "demand_velocity": 15,
+      "leadership_news": 12
+    }
+  },
+  "messaging": {
+    "noun": "IT and AI teams",
+    "demandLabel": "AI and IT roles",
+    "leadership": "A new leader in that seat usually inherits an assistant pilot and has to decide whether it ships. {what}",
+    "funding": "You raised, and the next hundred hires will ask the assistant questions that no public web page answers. {what}",
+    "leadershipNews": "New leadership in that seat usually means a fresh look at what the assistant is allowed to read. {what}",
+    "fallback": "{demandPhrase} open on your board, and nothing in the descriptions I read names an assistant already in place. {what}",
+    "touch2": "Following up on {hook}. I wrote {offer}. Want me to send it?",
+    "touch3": "Last note from me. If {account} puts an assistant in front of its teams this quarter, the question that decides it is not answer quality, it is which documents it may read and who signed that off. That is the part we start with. Happy to show it in 15 minutes.",
+    "closer": "Happy to show it in 15 minutes."
+  }
+}
