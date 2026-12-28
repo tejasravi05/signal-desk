@@ -5,7 +5,7 @@ An account-signal desk for a GTM motion like SpikedAI's.
 SpikedAI's colleague joins your conversations. Nobody's problem is joining conversations, it is getting into them.
 Signal Desk finds and ranks the accounts worth approaching, and writes the opening line for each.
 
-Live: https://signal-desk.vercel.app
+Live: https://signal-desk-tejasravi05.vercel.app
 
 ## What it does
 
