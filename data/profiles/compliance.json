@@ -1,0 +1,195 @@
+{
+  "id": "compliance",
+  "name": "Compliance automation — SOC 2 evidence",
+  "kind": "example",
+  "tagline": "Example profile · a tool that keeps audit evidence current",
+  "product": {
+    "name": "Compliance automation",
+    "what": "We keep the evidence current between audits, so nobody re-learns the evidence hunt the week before the auditor arrives.",
+    "contrast": "The platform you already run collects the evidence once a year. The six weeks before the audit are still somebody's full-time job.",
+    "offer": "a one-page evidence map for security teams: which controls need which artefact, who owns it, and how often it goes stale"
+  },
+  "buyer": {
+    "summary": "security, compliance and engineering leaders at companies selling to enterprises",
+    "titles": [
+      "chief information security officer",
+      "head of security",
+      "head of compliance",
+      "vp security",
+      "director of security",
+      "director of compliance"
+    ]
+  },
+  "segments": [
+    {
+      "id": "mid-market",
+      "name": "Mid-market",
+      "blurb": "First enterprise customers, first SOC 2, no dedicated GRC team yet.",
+      "sizes": [
+        "mid-market"
+      ]
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "blurb": "Security questionnaire in the sales cycle, compliance owned by an engineer.",
+      "sizes": [
+        "startup"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "blurb": "Multiple frameworks, an auditor on retainer, a GRC function.",
+      "sizes": [
+        "enterprise"
+      ]
+    }
+  ],
+  "signals": {
+    "products": [
+      {
+        "name": "Vanta",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Drata",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Secureframe",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Sprinto",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "Scrut",
+        "kind": "incumbent",
+        "caseSensitive": true
+      },
+      {
+        "name": "OneTrust",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Whistic",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Conveyor",
+        "kind": "complement",
+        "caseSensitive": true
+      },
+      {
+        "name": "Jira",
+        "kind": "system"
+      },
+      {
+        "name": "Confluence",
+        "kind": "system"
+      },
+      {
+        "name": "ServiceNow",
+        "kind": "system"
+      }
+    ],
+    "roles": {
+      "demand": [
+        "security engineer",
+        "security analyst",
+        "information security",
+        "grc",
+        "compliance manager",
+        "compliance analyst",
+        "risk analyst",
+        "internal audit",
+        "devsecops",
+        "security operations",
+        "soc analyst",
+        "trust and safety"
+      ],
+      "leadership": [
+        "chief information security officer",
+        "ciso",
+        "head of security",
+        "head of compliance",
+        "head of information security",
+        "head of trust",
+        "vp security",
+        "vp of security",
+        "director of security",
+        "director of compliance",
+        "director of information security",
+        "chief technology officer"
+      ],
+      "exclude": [
+        "assistant",
+        "recruit",
+        "talent",
+        "intern",
+        "coordinator",
+        "marketing",
+        "sales",
+        "physical",
+        "guard"
+      ]
+    },
+    "news": {
+      "query": "funding OR raises OR appoints OR hires",
+      "leadershipTitles": [
+        "chief information security officer",
+        "chief technology officer",
+        "chief executive",
+        "head of security",
+        "head of compliance",
+        "general manager"
+      ]
+    }
+  },
+  "signalCopy": {
+    "incumbent": {
+      "label": "Compliance platform named in job ads",
+      "why": "They already pay for compliance automation, so the budget line and the owner exist. The question is what still lands on a person the week before the audit.",
+      "gap": "No compliance platform named"
+    },
+    "complement": {
+      "label": "Questionnaire or privacy tool named in job ads",
+      "why": "Security reviews are already a process there, not an ad-hoc scramble, which means someone owns the evidence."
+    },
+    "system": {
+      "label": "Ticketing or wiki named in job ads",
+      "why": "Evidence already has somewhere to land. Read the snippet before leaning on it: a mention can also be a former employer or a partner.",
+      "caveat": "mention, not proof of the system"
+    }
+  },
+  "scoring": {
+    "weights": {
+      "incumbent": 22,
+      "complement": 10,
+      "system": 8,
+      "leadership_role": 20,
+      "funding_news": 18,
+      "demand_velocity": 15,
+      "leadership_news": 12
+    }
+  },
+  "messaging": {
+    "noun": "security teams",
+    "demandLabel": "security and compliance roles",
+    "leadership": "A new leader in that seat usually re-picks the compliance stack in their first quarter. {what}",
+    "funding": "You raised, and the next round of customers will send security questionnaires before they sign. {what}",
+    "leadershipNews": "New security leadership usually means a fresh look at how evidence is collected. {what}",
+    "fallback": "{demandPhrase} open on your board. That is a team being built, and the evidence work lands on whoever joins last. {what}",
+    "touch2": "Following up on {hook}. I put together {offer}. Want me to send it?",
+    "touch3": "Last note from me. If {account} is heading into an audit this quarter, the thing that eats the time is not the controls, it is chasing owners for evidence that went stale eight months ago. That is the part we automate. Happy to show it in 15 minutes.",
+    "closer": "Happy to show it in 15 minutes."
+  }
+}
