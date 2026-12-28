@@ -1,54 +1,42 @@
 {
-  "note": "Curated seed catalog. Each company was checked by hand to have a public, machine-readable job board (Greenhouse, Ashby or Lever). Segment tags are a judgement call by the author; every signal the app shows is fetched live at request time from the sources listed in lib/enrich.js and carries its own URL.",
-  "segments": [
-    {
-      "id": "enterprise",
-      "name": "Enterprise & mid-market",
-      "blurb": "Named account selling, long cycles, security review before signature."
-    },
-    {
-      "id": "smb",
-      "name": "Growth-stage SMB",
-      "blurb": "Small revenue team, hiring slowly, no dedicated ops headcount."
-    },
-    {
-      "id": "founder",
-      "name": "Founder-led & early",
-      "blurb": "Founder still runs the calls, first sales hires landing."
-    }
+  "note": "A hand-picked seed list, not a market map. Each company was checked by hand to have a public, machine-readable job board (Greenhouse, Ashby or Lever). The size band is a rough public estimate used only to let a profile target a slice of the list; it is a judgement call by the author, not a data point from a vendor. Every signal the app shows is fetched live at request time from the sources in lib/enrich.js and carries its own URL.",
+  "sizes": [
+    { "id": "enterprise", "name": "Enterprise", "blurb": "Large, layered sales org and a long security review." },
+    { "id": "mid-market", "name": "Mid-market", "blurb": "A real revenue team, hiring steadily, no dedicated ops headcount." },
+    { "id": "startup", "name": "Startup", "blurb": "Early, founder-led, first specialist hires landing." }
   ],
   "companies": [
-    { "slug": "stripe", "name": "Stripe", "segment": "enterprise" },
-    { "slug": "datadog", "name": "Datadog", "segment": "enterprise" },
-    { "slug": "mongodb", "name": "MongoDB", "segment": "enterprise" },
-    { "slug": "samsara", "name": "Samsara", "segment": "enterprise" },
-    { "slug": "klaviyo", "name": "Klaviyo", "segment": "enterprise" },
-    { "slug": "fivetran", "name": "Fivetran", "segment": "enterprise" },
-    { "slug": "intercom", "name": "Intercom", "segment": "enterprise" },
-    { "slug": "asana", "name": "Asana", "segment": "enterprise" },
-    { "slug": "gitlab", "name": "GitLab", "segment": "enterprise" },
-    { "slug": "databricks", "name": "Databricks", "segment": "enterprise" },
+    { "slug": "stripe", "name": "Stripe", "size": "enterprise" },
+    { "slug": "datadog", "name": "Datadog", "size": "enterprise" },
+    { "slug": "mongodb", "name": "MongoDB", "size": "enterprise" },
+    { "slug": "samsara", "name": "Samsara", "size": "enterprise" },
+    { "slug": "klaviyo", "name": "Klaviyo", "size": "enterprise" },
+    { "slug": "fivetran", "name": "Fivetran", "size": "enterprise" },
+    { "slug": "intercom", "name": "Intercom", "size": "enterprise" },
+    { "slug": "asana", "name": "Asana", "size": "enterprise" },
+    { "slug": "gitlab", "name": "GitLab", "size": "enterprise" },
+    { "slug": "databricks", "name": "Databricks", "size": "enterprise" },
 
-    { "slug": "vanta", "name": "Vanta", "segment": "smb" },
-    { "slug": "snyk", "name": "Snyk", "segment": "smb" },
-    { "slug": "temporal", "name": "Temporal", "segment": "smb" },
-    { "slug": "workos", "name": "WorkOS", "segment": "smb" },
-    { "slug": "launchdarkly", "name": "LaunchDarkly", "segment": "smb" },
-    { "slug": "pendo", "name": "Pendo", "segment": "smb" },
-    { "slug": "amplitude", "name": "Amplitude", "segment": "smb" },
-    { "slug": "mixpanel", "name": "Mixpanel", "segment": "smb" },
-    { "slug": "clickup", "name": "ClickUp", "segment": "smb" },
-    { "slug": "metabase", "name": "Metabase", "segment": "smb" },
+    { "slug": "vanta", "name": "Vanta", "size": "mid-market" },
+    { "slug": "snyk", "name": "Snyk", "size": "mid-market" },
+    { "slug": "temporal", "name": "Temporal", "size": "mid-market" },
+    { "slug": "workos", "name": "WorkOS", "size": "mid-market" },
+    { "slug": "launchdarkly", "name": "LaunchDarkly", "size": "mid-market" },
+    { "slug": "pendo", "name": "Pendo", "size": "mid-market" },
+    { "slug": "amplitude", "name": "Amplitude", "size": "mid-market" },
+    { "slug": "mixpanel", "name": "Mixpanel", "size": "mid-market" },
+    { "slug": "clickup", "name": "ClickUp", "size": "mid-market" },
+    { "slug": "metabase", "name": "Metabase", "size": "mid-market" },
 
-    { "slug": "attio", "name": "Attio", "segment": "founder" },
-    { "slug": "mercury", "name": "Mercury", "segment": "founder" },
-    { "slug": "supabase", "name": "Supabase", "segment": "founder" },
-    { "slug": "hex", "name": "Hex", "segment": "founder" },
-    { "slug": "linear", "name": "Linear", "segment": "founder" },
-    { "slug": "resend", "name": "Resend", "segment": "founder" },
-    { "slug": "posthog", "name": "PostHog", "segment": "founder" },
-    { "slug": "airbyte", "name": "Airbyte", "segment": "founder" },
-    { "slug": "vitally", "name": "Vitally", "segment": "founder" },
-    { "slug": "planetscale", "name": "PlanetScale", "segment": "founder" }
+    { "slug": "attio", "name": "Attio", "size": "startup" },
+    { "slug": "mercury", "name": "Mercury", "size": "startup" },
+    { "slug": "supabase", "name": "Supabase", "size": "startup" },
+    { "slug": "hex", "name": "Hex", "size": "startup" },
+    { "slug": "linear", "name": "Linear", "size": "startup" },
+    { "slug": "resend", "name": "Resend", "size": "startup" },
+    { "slug": "posthog", "name": "PostHog", "size": "startup" },
+    { "slug": "airbyte", "name": "Airbyte", "size": "startup" },
+    { "slug": "vitally", "name": "Vitally", "size": "startup" },
+    { "slug": "planetscale", "name": "PlanetScale", "size": "startup" }
   ]
 }
