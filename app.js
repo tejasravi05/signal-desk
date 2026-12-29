@@ -448,7 +448,9 @@ function toCsv() {
 
 function downloadCsv() {
   const csv = toCsv();
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  // The BOM is what makes Excel read this as UTF-8; without it the em dashes
+  // in profile names arrive as mojibake.
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   const profileId = state.profile?.id || 'profile';
