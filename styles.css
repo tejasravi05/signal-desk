@@ -1,3 +1,11 @@
+/* Keyboard focus gets a ring in the accent colour; the browser default is
+   hard to see on this background. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 :root {
   --bg: #0d1014;
   --panel: #14181e;
